@@ -1,0 +1,115 @@
+/* WhatsApp Sticky Button */
+.sticky-wa-wrap {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.sticky-wa-btn {
+  width: 58px;
+  height: 58px;
+  background: #25D366;
+  color: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+  transition: box-shadow 0.3s ease;
+  text-decoration: none;
+  position: relative;
+}
+
+.sticky-wa-btn::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: rgba(37,211,102,0.2);
+  animation: waPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes waPulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 0; }
+}
+
+.wa-tooltip {
+  position: absolute;
+  right: 70px;
+  background: var(--brown);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 8px;
+  pointer-events: none;
+}
+.wa-tooltip::after {
+  content: '';
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right: none;
+  border-left-color: var(--brown);
+}
+
+/* Mobile Call Button */
+.sticky-call-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 24px;
+  z-index: 1500;
+  width: 52px;
+  height: 52px;
+  background: var(--gradient-gold);
+  color: var(--brown);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(201,169,110,0.5);
+  text-decoration: none;
+}
+
+/* Back to Top */
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  left: 24px;
+  z-index: 1500;
+  width: 46px;
+  height: 46px;
+  background: var(--brown);
+  color: var(--gold-light);
+  border: 1.5px solid rgba(201,169,110,0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+}
+
+/* Desktop: hide call button */
+@media (min-width: 768px) {
+  .sticky-call-btn { display: none; }
+  .sticky-wa-wrap { bottom: 32px; }
+  .back-to-top { bottom: 100px; }
+}
+
+@media (max-width: 420px) {
+  .sticky-wa-btn { width: 50px; height: 50px; }
+  .sticky-wa-wrap { right: 16px; }
+  .sticky-call-btn { right: 16px; }
+  .back-to-top { left: 16px; }
+}

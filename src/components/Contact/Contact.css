@@ -1,0 +1,189 @@
+.contact-section {
+  padding: 110px 0;
+  background: linear-gradient(180deg, var(--ivory) 0%, var(--blush-light) 100%);
+}
+.contact-header { text-align: center; }
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* Map */
+.map-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 2px solid rgba(201,169,110,0.25);
+  margin-bottom: 20px;
+}
+.map-wrap iframe {
+  display: block;
+  border-radius: var(--radius-lg);
+}
+.map-directions-btn {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.75rem;
+  padding: 10px 22px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+/* Info Cards */
+.contact-info-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(201,169,110,0.2);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.info-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.info-icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+.info-label {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 5px;
+}
+.info-value {
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+.info-wa-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #128C7E;
+  transition: var(--transition);
+}
+.info-wa-link:hover { color: #075E54; }
+
+/* Form */
+.contact-form-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 44px 40px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(201,169,110,0.2);
+}
+.form-title {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--brown);
+  margin-bottom: 8px;
+}
+.form-subtitle {
+  font-size: 0.87rem;
+  color: var(--text-light);
+  margin-bottom: 28px;
+}
+
+.success-msg {
+  padding: 14px 18px;
+  background: rgba(37,211,102,0.1);
+  border: 1px solid rgba(37,211,102,0.3);
+  border-radius: var(--radius-sm);
+  color: #055f3c;
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.form-group label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-mid);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 16px;
+  border: 1.5px solid rgba(201,169,110,0.25);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  background: var(--ivory);
+  outline: none;
+  transition: var(--transition);
+  resize: none;
+  width: 100%;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+}
+.form-group select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239E7B3E' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
+.form-submit-btn {
+  width: 100%;
+  justify-content: center;
+  font-size: 0.82rem;
+  padding: 15px;
+  margin-top: 4px;
+}
+
+@media (max-width: 992px) {
+  .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+  .map-wrap { height: 400px; }
+}
+@media (max-width: 768px) {
+  .contact-section { padding: 80px 0; }
+  .contact-form-card { padding: 32px 24px; }
+}
+@media (max-width: 576px) {
+  .contact-form-card { padding: 24px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-info-cards { grid-template-columns: 1fr; }
+  .map-wrap { height: 300px; }
+  .form-title { font-size: 1.6rem; }
+}
