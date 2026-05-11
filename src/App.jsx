@@ -1,35 +1,38 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import './index.css'
 import MarqueeBar from './components/MarqueeBar/MarqueeBar'
 import Navbar from './components/Navbar/Navbar'
-import Hero from './components/Hero/Hero'
-import About from './components/About/About'
-import Services from './components/Services/Services'
-import PremiumHighlights from './components/PremiumHighlights/PremiumHighlights'
-import Bridal from './components/Bridal/Bridal'
-import Gallery from './components/Gallery/Gallery'
-import Reviews from './components/Reviews/Reviews'
-import Contact from './components/Contact/Contact'
 import Footer from './components/Footer/Footer'
 import StickyButtons from './components/StickyButtons/StickyButtons'
+import ScrollToTop from './components/ScrollToTop'
+
+// Pages
+import Home from './pages/Home'
+import AboutPage from './pages/AboutPage'
+import ServicesPage from './pages/ServicesPage'
+import BridalPage from './pages/BridalPage'
+import GalleryPage from './pages/GalleryPage'
+import ReviewsPage from './pages/ReviewsPage'
+import ContactPage from './pages/ContactPage'
 
 function App() {
   return (
-    <>
+    <Router>
+      <ScrollToTop />
       <MarqueeBar />
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Services />
-        <PremiumHighlights />
-        <Bridal />
-        <Gallery />
-        <Reviews />
-        <Contact />
-      </main>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/bridal" element={<BridalPage />} />
+        <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/reviews" element={<ReviewsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+      </Routes>
       <Footer />
       <StickyButtons />
-    </>
+    </Router>
   )
 }
 

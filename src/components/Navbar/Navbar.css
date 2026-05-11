@@ -118,8 +118,20 @@
   color: var(--gold-light);
 }
 
+.nav-link.active::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+.nav-link.active {
+  color: var(--gold-light);
+}
+
 .navbar.scrolled .nav-link {
   color: var(--text-mid);
+}
+
+.navbar.scrolled .nav-link.active {
+  color: var(--gold-dark);
 }
 
 .navbar.scrolled .nav-link:hover {
@@ -229,6 +241,12 @@
 
 .mobile-nav-link:hover {
   color: var(--gold-light);
+}
+
+.mobile-nav-link.active {
+  color: var(--gold);
+  background: rgba(201, 169, 110, 0.1);
+  border-radius: 12px;
 }
 
 .mobile-cta {

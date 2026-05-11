@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import './Contact.css'
 
 const WA = 'https://wa.me/918432800855?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment.'
-const MAP_EMBED = 'https://maps.google.com/maps?q=The%20Looklive%20Salon,%2032,%20JP%20Phatak%20Upas,%20Jai%20Kishan%20Colony,%20Jaipur&t=&z=15&ie=UTF8&iwloc=&output=embed'
+const MAP_EMBED = 'https://maps.google.com/maps?q=The%20Looklive%20Salon,%2032,%20JP%20Pathak%20Upas,%20Jai%20Kishan%20Colony,%20Ambedkar%20Nagar,%20Tonk%20Phatak,%20Jaipur,%20Rajasthan%20302015&t=&z=15&ie=UTF8&iwloc=&output=embed'
 
 const services = [
   'Waxing Services', 'Eyebrow Threading', 'Facials & Skin Care',
@@ -70,7 +70,7 @@ export default function Contact() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <a
-                href="https://maps.google.com/?q=The+Looklive+Salon+32+JP+Phatak+Upas+Jai+Kishan+Colony+Jaipur"
+                href="https://maps.google.com/?q=The+Looklive+Salon+32+JP+Pathak+Upas+Jai+Kishan+Colony+Ambedkar+Nagar+Tonk+Phatak+Jaipur+Rajasthan+302015"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="map-directions-btn btn-primary"
@@ -85,7 +85,7 @@ export default function Contact() {
                 <span className="info-icon">📍</span>
                 <div>
                   <div className="info-label">Address</div>
-                  <div className="info-value">32, JP Phatak Upas, Jai Kishan Colony,<br />Ambedkar Nagar, Tonk Phatak, Jaipur, Rajasthan 302015</div>
+                  <div className="info-value">32, JP Pathak Upas, Jai Kishan Colony,<br />Ambedkar Nagar, Tonk Phatak, Jaipur, Rajasthan 302015</div>
                 </div>
               </div>
               <div className="info-card">

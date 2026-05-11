@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import './Gallery.css'
 
-const filters = ['All', 'Hair', 'Makeup', 'Facial', 'Waxing', 'Nails', 'Bridal', 'Interior']
+const filters = ['All', 'Hair', 'Makeup', 'Facial', 'Waxing', 'Nails', 'Bridal', 'Salon Interior']
 
 const galleryItems = [
   { category: 'Hair',     img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',   alt: 'Hair styling',          size: 'tall' },
@@ -10,7 +10,7 @@ const galleryItems = [
   { category: 'Facial',   img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80',   alt: 'Facial treatment',      size: 'normal' },
   { category: 'Bridal',   img: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',   alt: 'Bridal session',        size: 'tall' },
   { category: 'Nails',    img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80',   alt: 'Manicure',              size: 'normal' },
-  { category: 'Interior', img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',     alt: 'Salon interior',        size: 'wide' },
+  { category: 'Salon Interior', img: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',     alt: 'Salon interior',        size: 'wide' },
   { category: 'Waxing',   img: 'https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=600&q=80',   alt: 'Waxing service',        size: 'normal' },
   { category: 'Makeup',   img: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=600&q=80',   alt: 'Wedding makeup',        size: 'normal' },
   { category: 'Hair',     img: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=600&q=80',   alt: 'Hair treatment',        size: 'tall' },

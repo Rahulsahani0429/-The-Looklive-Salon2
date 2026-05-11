@@ -5,12 +5,22 @@ import './Bridal.css'
 const WA = 'https://wa.me/918432800855?text=Hi%2C%20I%20would%20like%20to%20book%20a%20bridal%20service.'
 
 const bridalServices = [
-  { icon: '💍', title: 'Bridal Makeup', desc: 'Full HD bridal makeup for your dream wedding look.' },
-  { icon: '🎉', title: 'Party/Event Makeup', desc: 'Glamorous looks for parties, receptions and events.' },
-  { icon: '👁', title: 'Eye Makeup', desc: 'Stunning eye looks — smokey, cat-eye, or natural.' },
-  { icon: '✨', title: 'Clean Makeup', desc: 'Dewy, fresh & minimalist makeup for elegant occasions.' },
-  { icon: '🌟', title: 'Pre-Bridal Glow', desc: 'Complete pre-bridal facials and skin prep package.' },
-  { icon: '💇', title: 'Bridal Hairstyling', desc: 'Updos, braids, curls & more for your special day.' },
+  { icon: '💍', title: 'Luxury Bridal Makeup', desc: 'Full HD & Airbrush bridal makeup for your dream wedding look.' },
+  { icon: '🌟', title: 'Pre-Bridal Glow', desc: 'Complete pre-bridal facials, polishing and skin prep package.' },
+  { icon: '👰', title: 'Engagement Makeup', desc: 'Perfectly balanced radiant look for your ring ceremony.' },
+  { icon: '💎', title: 'Reception Makeup', desc: 'Glamorous and sophisticated looks for your reception night.' },
+  { icon: '🎉', title: 'Party/Event Makeup', desc: 'Stunning looks for bridesmaids, family and special events.' },
+  { icon: '👁', title: 'Eye Makeup', desc: 'Custom eye looks — from classic smokey to dewy shimmer.' },
+  { icon: '✨', title: 'Clean Makeup', desc: 'Minimalist, fresh & elegant makeup for subtle beauty.' },
+  { icon: '💇', title: 'Bridal Hairstyling', desc: 'Artistic updos, braids and curls to complement your bridal look.' },
+]
+
+const processTimeline = [
+  { step: 'Consultation', desc: 'Discussion about your skin type, wedding outfit, and desired look.' },
+  { step: 'Skin Prep', desc: 'Professional skin hydration and priming for a long-lasting finish.' },
+  { step: 'Makeup Trial', desc: 'Optional trial to finalize the colors and techniques before the big day.' },
+  { step: 'Final Look', desc: 'Expert application of makeup and hair styling for the wedding.' },
+  { step: 'Touch-up Guidance', desc: 'Tips and kit for keeping your look fresh throughout the ceremony.' }
 ]
 
 const slides = [
@@ -115,6 +125,40 @@ export default function Bridal() {
             <span className="bridal-badge-text">Bridal Specialist</span>
           </div>
         </motion.div>
+      </div>
+      <div className="bridal-timeline-section">
+        <div className="container">
+          <div className="section-label" style={{ textAlign: 'center' }}>The Journey</div>
+          <h2 className="section-title" style={{ textAlign: 'center', color: 'var(--white)', marginBottom: '50px' }}>Our <span>Bridal Process</span></h2>
+          <div className="bridal-timeline">
+            {processTimeline.map((item, i) => (
+              <motion.div 
+                key={i}
+                className="timeline-item"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+              >
+                <div className="timeline-num">{i + 1}</div>
+                <h3 className="timeline-step">{item.step}</h3>
+                <p className="timeline-desc">{item.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="bridal-package-banner">
+        <div className="container banner-inner">
+          <div className="banner-text">
+            <h3>Exclusive Bridal Packages</h3>
+            <p>Get special discounts on booking pre-bridal and bridal services together!</p>
+          </div>
+          <a href={WA} target="_blank" rel="noopener noreferrer" className="btn-primary banner-btn">
+            💍 Get Package Details
+          </a>
+        </div>
       </div>
     </section>
   )

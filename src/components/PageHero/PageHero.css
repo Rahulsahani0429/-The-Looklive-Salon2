@@ -1,0 +1,10 @@
+.page-hero {
+  height: 60vh;
+  min-height: 400px;
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    height: 50vh;
+  }
+}

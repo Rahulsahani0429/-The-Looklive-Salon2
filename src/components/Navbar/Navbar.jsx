@@ -1,8 +1,17 @@
 import { useState, useEffect } from 'react'
+import { NavLink, Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import './Navbar.css'
 
-const navLinks = ['Home', 'About', 'Services', 'Bridal', 'Gallery', 'Reviews', 'Contact']
+const navLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'About', path: '/about' },
+  { name: 'Services', path: '/services' },
+  { name: 'Bridal', path: '/bridal' },
+  { name: 'Gallery', path: '/gallery' },
+  { name: 'Reviews', path: '/reviews' },
+  { name: 'Contact', path: '/contact' },
+]
 
 const WA_LINK = 'https://wa.me/918432800855?text=Hi%2C%20I%20would%20like%20to%20book%20an%20appointment%20at%20The%20Looklive%20Salon.'
 
@@ -25,37 +34,29 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
-  const scrollTo = (id) => {
-    setMenuOpen(false)
-    setTimeout(() => {
-      const el = document.getElementById(id.toLowerCase())
-      if (el) {
-        const yOffset = -70;
-        const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    }, 50)
-  }
-
   return (
     <>
       <header className={`navbar${scrolled ? ' scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
         <div className="navbar-inner container">
           {/* Logo */}
-          <button className="nav-logo" onClick={() => scrollTo('home')} aria-label="Go to home">
+          <Link to="/" className="nav-logo" onClick={() => setMenuOpen(false)} aria-label="Go to home">
             <span className="logo-diamond">◆</span>
             <div className="logo-text-wrap">
               <span className="logo-name">The Looklive</span>
               <span className="logo-tag">Salon</span>
             </div>
-          </button>
+          </Link>
 
           {/* Desktop nav */}
           <nav className="nav-links" aria-label="Main navigation">
             {navLinks.map(link => (
-              <button key={link} className="nav-link" onClick={() => scrollTo(link)}>
-                {link}
-              </button>
+              <NavLink 
+                key={link.name} 
+                to={link.path} 
+                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              >
+                {link.name}
+              </NavLink>
             ))}
           </nav>
 
@@ -87,16 +88,20 @@ export default function Navbar() {
             >
               <div className="mobile-menu-inner">
                 {navLinks.map((link, i) => (
-                  <motion.button
-                    key={link}
-                    className="mobile-nav-link"
-                    onClick={() => scrollTo(link)}
+                  <motion.div
+                    key={link.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.06 }}
                   >
-                    {link}
-                  </motion.button>
+                    <NavLink
+                      to={link.path}
+                      className={({ isActive }) => `mobile-nav-link${isActive ? ' active' : ''}`}
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {link.name}
+                    </NavLink>
+                  </motion.div>
                 ))}
                 <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="btn-primary mobile-cta" onClick={() => setMenuOpen(false)}>
                   📲 Book on WhatsApp

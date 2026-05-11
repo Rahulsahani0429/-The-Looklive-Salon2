@@ -4,24 +4,31 @@ import './Reviews.css'
 
 const reviews = [
   {
-    name: 'Happy Client',
+    name: 'Neha Sharma',
     rating: 5,
     date: 'Recent',
-    avatar: 'H',
-    text: 'Good service 👍 Proper work complete 💯 Good experience',
+    avatar: 'N',
+    text: 'Best experience, must visit!! Do get the facials, body & hair massages!',
   },
   {
-    name: 'Satisfied Customer',
+    name: 'Pooja Verma',
+    rating: 5,
+    date: 'Recent',
+    avatar: 'P',
+    text: 'One of the best salons in Jaipur. The beautician here is very knowledgeable and experienced. You should definitely try her O3 facial and massage!',
+  },
+  {
+    name: 'Anjali Gupta',
+    rating: 5,
+    date: 'Recent',
+    avatar: 'A',
+    text: 'I have done pedicure and de tan facial services, very satisfied. Highly recommend!',
+  },
+  {
+    name: 'Sneha Rao',
     rating: 5,
     date: 'Recent',
     avatar: 'S',
-    text: 'I have done pedicure and de tan facial services, very satisfied',
-  },
-  {
-    name: 'Happy Client',
-    rating: 5,
-    date: 'Recent',
-    avatar: 'H',
     text: 'Reasonable rate and good product use, owner behaviour very good 😊',
   },
 ]

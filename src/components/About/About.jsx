@@ -63,7 +63,7 @@ export default function About() {
           <p className="about-desc">
             The Looklive Salon is a trusted females-only beauty parlour in Jaipur offering
             professional salon, spa, skin care, waxing, bridal makeup, hair styling, facials, manicure,
-            pedicure and beauty services with a relaxing and hygienic experience. Located at JP Phatak Upas,
+            pedicure and beauty services with a relaxing and hygienic experience. Located at JP Pathak Upas,
             Tonk Phatak, we are your go-to destination for all beauty needs in Jaipur.
           </p>
           <div className="about-features">
@@ -91,7 +91,7 @@ export default function About() {
               Book an Appointment
             </a>
             <a
-              href="https://maps.google.com/?q=The+Looklive+Salon+32+JP+Phatak+Upas+Jai+Kishan+Colony+Jaipur"
+              href="https://maps.google.com/?q=The+Looklive+Salon+32+JP+Pathak+Upas+Jai+Kishan+Colony+Ambedkar+Nagar+Tonk+Phatak+Jaipur+Rajasthan+302015"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-outline-dark"
